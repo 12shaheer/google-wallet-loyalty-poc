@@ -1,0 +1,63 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #172821;
+  background: #f3f6f1;
+  --green: #173d31;
+  --muted: #506057;
+  --line: #d8e1d9;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.wrap { width: min(100% - 2.5rem, 1120px); margin-inline: auto; }
+.top { background: #fff; border-bottom: 1px solid var(--line); }
+.top-inner, .brand, .section-head, .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.top-inner { min-height: 72px; }
+.brand { gap: .55rem; font-weight: 750; color: var(--green); text-decoration: none; }
+.brand img, .pass-top img { border-radius: 10px; }
+.nav-link { color: var(--green); text-underline-offset: 4px; font-size: .9rem; }
+main { padding-block: clamp(2rem, 6vw, 5rem); }
+.welcome { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(2rem, 8vw, 7rem); min-height: 52vh; }
+.eyebrow { color: #416343; font-size: .875rem; font-weight: 750; letter-spacing: .095em; text-transform: uppercase; margin: 0 0 .6rem; }
+h1 { font-size: clamp(2.3rem, 5.5vw, 4.5rem); line-height: .98; letter-spacing: -.065em; margin: 0 0 1rem; }
+#admin h1 { font-size: clamp(2.15rem, 4.5vw, 3.6rem); }
+h2 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 .6rem; letter-spacing: -.02em; }
+p { margin: 0 0 1rem; color: var(--muted); }
+.intro { font-size: 1.13rem; max-width: 35ch; }
+.pass { background: var(--green); color: #e0f0ab; border-radius: 26px; padding: clamp(1.5rem, 4vw, 2.5rem); min-height: 255px; box-shadow: 0 20px 42px #1e3b2925; background-image: radial-gradient(ellipse at 100% 0%, #2a5a46, transparent 65%); }
+.pass-top { display: flex; align-items: center; gap: .7rem; font-weight: 650; }
+.pass-balance { display: grid; margin-top: 2.75rem; }
+#pass-points { font-size: clamp(2.7rem, 5vw, 4.25rem); line-height: 1.05; letter-spacing: -.055em; overflow-wrap: anywhere; }
+#pass-offer { color: #f1f7de; margin: 1rem 0 0; overflow-wrap: anywhere; }
+#wallet-link { display: inline-block; padding: 8px; margin-left: -8px; }
+#wallet-link img { display: block; width: auto; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 1rem; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: clamp(1rem, 3vw, 1.65rem); }
+.login { max-width: 380px; }
+.toolbar { margin: 0 0 1rem; }
+.pill { padding: .28rem .7rem; border-radius: 20px; background: #e3eadc; color: #264734; font-size: .875rem; font-weight: 650; }
+form, .issued { display: grid; gap: .75rem; justify-items: start; }
+label { display: grid; gap: .3rem; width: 100%; font-size: .9rem; font-weight: 650; }
+input, textarea { width: 100%; border: 1px solid #bfcfc2; border-radius: 8px; padding: .6rem .7rem; font: inherit; background: #fbfdfa; color: inherit; }
+textarea { resize: vertical; }
+button { cursor: pointer; border: 1px solid transparent; border-radius: 8px; padding: .58rem .85rem; color: white; background: var(--green); font: inherit; font-weight: 650; font-size: .9rem; white-space: nowrap; }
+button.secondary { color: var(--green); background: #f1f6ef; border-color: var(--line); }
+button:disabled { cursor: wait; opacity: .55; }
+:focus-visible { outline: 2px solid #41764b; outline-offset: 3px; }
+.row { display: flex; align-items: flex-end; gap: .65rem; flex-wrap: wrap; }
+.row label { width: auto; flex: 1; min-width: 125px; }
+.check { display: flex; align-items: center; gap: .5rem; }
+.check input { width: auto; accent-color: var(--green); }
+.status { color: var(--green); font-weight: 600; white-space: pre-line; }
+.status:empty { display: none; }
+.status.error { color: #922a29; }
+.items > * { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; }
+.items p { margin: .25rem 0 .5rem; overflow-wrap: anywhere; }
+.issued { padding: .8rem; margin-top: 1rem; background: #f1f6ef; border-radius: 8px; }
+.pagination { margin-top: .65rem; }
+@media (max-width: 730px) {
+  .welcome, .grid { grid-template-columns: 1fr; }
+  .welcome { min-height: auto; }
+  .pass { max-width: 490px; }
+}

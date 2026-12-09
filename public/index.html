@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Fieldwork Rewards</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#"><img src="/logo.png" alt="" width="36" height="36"> Fieldwork Rewards</a>
+      <a class="nav-link" href="#admin">Admin dashboard</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="home" class="welcome">
+      <div>
+        <p class="eyebrow">Digital loyalty</p>
+        <h1 id="welcome-title">Rewards in<br>your Wallet.</h1>
+        <p id="welcome-copy" class="intro">Use the personal link from your test administrator to add your loyalty card to Google Wallet.</p>
+        <p id="claim-error" class="status" role="status"></p>
+        <a id="wallet-link" hidden><img src="/wallet-badge.svg" alt="Add to Google Wallet" height="52"></a>
+        <p id="preview-note" class="status" hidden>Local preview. Connect a Google Wallet Demo Mode issuer to save cards.</p>
+      </div>
+      <div class="pass">
+        <div class="pass-top"><img src="/logo.png" alt="" width="44" height="44"><span id="pass-program">Fieldwork Rewards</span></div>
+        <div class="pass-balance"><span id="pass-points">—</span><span>Points</span></div>
+        <p id="pass-offer" hidden></p>
+      </div>
+    </section>
+
+    <section id="admin" hidden>
+      <div class="section-head">
+        <div><p class="eyebrow">Loyalty program</p><h1>Admin dashboard</h1></div>
+        <button id="logout" class="secondary" hidden>Sign out</button>
+      </div>
+      <form id="login" class="panel login">
+        <label for="key">Admin key</label>
+        <input id="key" type="password" required autocomplete="current-password">
+        <button>Open dashboard</button>
+      </form>
+      <p id="notice" role="status" class="status"></p>
+      <section id="initialize" class="panel" hidden>
+        <h2>Set up the program</h2>
+        <p>Create the shared loyalty card template in your issuer account.</p>
+        <button id="setup">Create loyalty program</button>
+      </section>
+      <div id="workspace" hidden>
+        <div class="toolbar"><span id="mode" class="pill"></span><button id="refresh" class="secondary">Refresh from Wallet</button></div>
+        <div class="grid">
+          <section class="panel">
+            <h2>Member cards</h2>
+            <p>Create a card and share its private link with one tester.</p>
+            <form id="issue" class="row">
+              <label>Starting points <input name="points" type="number" min="0" max="2147483647" step="1" value="0" required></label>
+              <button>Create card</button>
+            </form>
+            <div id="issued" class="issued" hidden>
+              <label>Private card link <input id="issued-url" readonly></label>
+              <button id="copy-issued" class="secondary">Copy link</button>
+            </div>
+            <div id="cards" class="items"></div>
+            <div class="row pagination"><button id="first" class="secondary" hidden>First page</button><button id="next" class="secondary" hidden>Next page</button></div>
+          </section>
+          <section class="panel">
+            <h2>Current offer</h2>
+            <p>This offer appears in the details of every card in the program. Clear the field to remove it.</p>
+            <form id="offer">
+              <label>Offer text <textarea name="offer" maxlength="500" rows="3" placeholder="Example: Double points this weekend"></textarea></label>
+              <button>Save offer</button>
+            </form>
+          </section>
+          <section class="panel">
+            <h2>Promotional messages</h2>
+            <p>Messages appear in card details. Google limits promotional pushes to three per pass in 24 hours.</p>
+            <form id="message">
+              <label>Title <input name="title" required maxlength="50"></label>
+              <label>Message <textarea name="message" required maxlength="250" rows="3"></textarea></label>
+              <label class="check"><input name="notify" type="checkbox" checked> Request a push to saved cards</label>
+              <button>Publish message</button>
+            </form>
+            <div id="messages" class="items"></div>
+          </section>
+          <section class="panel">
+            <h2>Store locations</h2>
+            <p>Enter up to 10 locations. Google Wallet chooses when to show a nearby reminder. Testers need notifications and precise location access set to Allow all the time.</p>
+            <form id="locations">
+              <label>Latitude, longitude (one pair per line)
+                <textarea name="locations" rows="5" placeholder="24.8607, 67.0011"></textarea>
+              </label>
+              <button>Save locations</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "loyalty-wallet-poc",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env server.js",
+    "start": "node server.js"
+  }
+}
