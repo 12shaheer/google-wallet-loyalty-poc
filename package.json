@@ -4,7 +4,7 @@
   "type": "module",
   "engines": { "node": "22.x" },
   "scripts": {
-    "dev": "node --env-file-if-exists=.env server.js",
-    "start": "node server.js"
+    "dev": "node --env-file-if-exists=.env lib/local-server.js",
+    "start": "node lib/local-server.js"
   }
 }
