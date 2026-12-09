@@ -17,6 +17,7 @@ body { margin: 0; }
 .brand { gap: .55rem; font-weight: 750; color: var(--green); text-decoration: none; }
 .brand img, .pass-top img { border-radius: 10px; }
 .nav-link { color: var(--green); text-underline-offset: 4px; font-size: .9rem; }
+.top nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem 1rem; }
 main { padding-block: clamp(2rem, 6vw, 5rem); }
 .welcome { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(2rem, 8vw, 7rem); min-height: 52vh; }
 .eyebrow { color: #416343; font-size: .875rem; font-weight: 750; letter-spacing: .095em; text-transform: uppercase; margin: 0 0 .6rem; }
@@ -39,7 +40,7 @@ p { margin: 0 0 1rem; color: var(--muted); }
 .pill { padding: .28rem .7rem; border-radius: 20px; background: #e3eadc; color: #264734; font-size: .875rem; font-weight: 650; }
 form, .issued { display: grid; gap: .75rem; justify-items: start; }
 label { display: grid; gap: .3rem; width: 100%; font-size: .9rem; font-weight: 650; }
-input, textarea { width: 100%; border: 1px solid #bfcfc2; border-radius: 8px; padding: .6rem .7rem; font: inherit; background: #fbfdfa; color: inherit; }
+input, textarea, select { width: 100%; border: 1px solid #bfcfc2; border-radius: 8px; padding: .6rem .7rem; font: inherit; background: #fbfdfa; color: inherit; }
 textarea { resize: vertical; }
 button { cursor: pointer; border: 1px solid transparent; border-radius: 8px; padding: .58rem .85rem; color: white; background: var(--green); font: inherit; font-weight: 650; font-size: .9rem; white-space: nowrap; }
 button.secondary { color: var(--green); background: #f1f6ef; border-color: var(--line); }
@@ -56,6 +57,10 @@ button:disabled { cursor: wait; opacity: .55; }
 .items p { margin: .25rem 0 .5rem; overflow-wrap: anywhere; }
 .issued { padding: .8rem; margin-top: 1rem; background: #f1f6ef; border-radius: 8px; }
 .pagination { margin-top: .65rem; }
+.faq details { border-top: 1px solid var(--line); padding: .85rem 0; }
+.faq summary { cursor: pointer; font-weight: 650; }
+.faq details p { margin: .65rem 0 0; }
+#support-receipt { margin: 1rem 0 0; }
 @media (max-width: 730px) {
   .welcome, .grid { grid-template-columns: 1fr; }
   .welcome { min-height: auto; }

@@ -47,8 +47,15 @@ function showLink(id) {
 async function route() {
   const hash = location.hash
   const admin = hash === '#admin'
+  const support = hash === '#support'
   $('#admin').hidden = !admin
-  $('#home').hidden = admin
+  $('#support').hidden = !support
+  $('#home').hidden = admin || support
+  document.title = support ? 'Customer support | Fieldwork Rewards' : 'Fieldwork Rewards'
+  if (support) {
+    $('#support-title').focus()
+    return
+  }
   if (admin) return
 
   $('#wallet-link').hidden = true
@@ -266,6 +273,18 @@ $('#copy-issued').addEventListener('click', async () => {
     $('#issued-url').select()
     status('#notice', 'Copy the selected link from the field.')
   }
+})
+
+$('#support-form').addEventListener('submit', event => {
+  event.preventDefault()
+  const form = event.currentTarget
+  if (!form.elements.description.value.trim()) {
+    status('#support-receipt', 'Describe the issue before submitting.', true)
+    form.elements.description.focus()
+    return
+  }
+  form.reset()
+  status('#support-receipt', 'Test request submitted. No message was sent.')
 })
 
 window.addEventListener('hashchange', route)

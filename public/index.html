@@ -12,7 +12,10 @@
   <header class="top">
     <div class="wrap top-inner">
       <a class="brand" href="#"><img src="/logo.png" alt="" width="36" height="36"> Fieldwork Rewards</a>
-      <a class="nav-link" href="#admin">Admin dashboard</a>
+      <nav aria-label="Main navigation">
+        <a class="nav-link" href="#support">Support</a>
+        <a class="nav-link" href="#admin">Admin dashboard</a>
+      </nav>
     </div>
   </header>
   <main class="wrap">
@@ -29,6 +32,53 @@
         <div class="pass-top"><img src="/logo.png" alt="" width="44" height="44"><span id="pass-program">Fieldwork Rewards</span></div>
         <div class="pass-balance"><span id="pass-points">—</span><span>Points</span></div>
         <p id="pass-offer" hidden></p>
+      </div>
+    </section>
+
+    <section id="support" hidden>
+      <p class="eyebrow">Fieldwork Rewards</p>
+      <h1 id="support-title" tabindex="-1">Customer support</h1>
+      <p>Get help with your loyalty card or try the demo support form.</p>
+      <div class="grid">
+        <section class="panel faq">
+          <h2>Common questions</h2>
+          <details>
+            <summary>How do I add my card?</summary>
+            <p>Open the private link from your test administrator, select Add to Google Wallet, and sign in with your approved tester account.</p>
+          </details>
+          <details>
+            <summary>Why is my card missing?</summary>
+            <p>Check that Google Wallet is using the same account you used to save the card. If your private link stopped working, ask your test administrator to check it.</p>
+          </details>
+          <details>
+            <summary>Where can I see my points and offers?</summary>
+            <p>Open your Fieldwork Rewards card in Google Wallet. Your balance appears on the card and the current offer appears in card details.</p>
+          </details>
+          <details>
+            <summary>Why didn't I get a notification?</summary>
+            <p>Check that Google Wallet notifications are enabled. For nearby reminders, also allow precise location access all the time. Google Wallet decides when to show those reminders.</p>
+          </details>
+        </section>
+        <section class="panel">
+          <h2>Try a support request</h2>
+          <p>Use sample information. The form shows a test receipt and sends nothing to a support team.</p>
+          <form id="support-form">
+            <label>Topic
+              <select name="topic" required>
+                <option value="">Choose a topic</option>
+                <option>Adding or finding a card</option>
+                <option>Points or offers</option>
+                <option>Notifications</option>
+                <option>Something else</option>
+              </select>
+            </label>
+            <label>What happened?
+              <textarea name="description" rows="4" maxlength="500" required placeholder="Describe the issue using sample information"></textarea>
+            </label>
+            <button>Submit test request</button>
+          </form>
+          <p id="support-receipt" class="status" role="status"></p>
+        </section>
       </div>
     </section>
 
